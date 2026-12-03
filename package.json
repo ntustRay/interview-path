@@ -9,6 +9,6 @@
     "test": "bun test"
   },
   "dependencies": {
-    "micro-cues": "https://codeload.github.com/ntustRay/micro-cues/tar.gz/6d575eb84a3906937a28043d9d2769fafa519b00"
+    "micro-cues": "https://codeload.github.com/ntustRay/micro-cues/tar.gz/24b4de81a483c629cc0b56a197f0382aa5ed59de"
   }
 }

@@ -5,11 +5,11 @@
     "": {
       "name": "interview-path",
       "dependencies": {
-        "micro-cues": "https://codeload.github.com/ntustRay/micro-cues/tar.gz/6d575eb84a3906937a28043d9d2769fafa519b00",
+        "micro-cues": "https://codeload.github.com/ntustRay/micro-cues/tar.gz/24b4de81a483c629cc0b56a197f0382aa5ed59de",
       },
     },
   },
   "packages": {
-    "micro-cues": ["micro-cues@https://codeload.github.com/ntustRay/micro-cues/tar.gz/6d575eb84a3906937a28043d9d2769fafa519b00", {}, "sha512-LGetilSEulhgGNj/GPrgxJycvjxNFoKTvT77M6T9LjsEgUtluSaR2kVtCBMQ8Txvv+g+6kPelJwnEVXMNkmMnQ=="],
+    "micro-cues": ["micro-cues@https://codeload.github.com/ntustRay/micro-cues/tar.gz/24b4de81a483c629cc0b56a197f0382aa5ed59de", {}, "sha512-zeFqU374iIFbnkplAht/s6IR1kXeImkkVU47Oqycn61k/gz8IrLdzzlmFGfZfnZ2ZWKdeSMyDKBWc6JqLG5ovw=="],
   }
 }
