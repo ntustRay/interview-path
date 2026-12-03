@@ -115,9 +115,6 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); }
 
 .button {
   min-height: 2.75rem;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
   gap: 0.48rem;
   padding: 0.45rem 0.95rem;
   line-height: 1.35;
@@ -684,3 +681,8 @@ details[open] .answer-chevron { transform: rotate(180deg); }
   .roadmap-status { font-size: 0.8rem; }
   .roadmap-status-detail { font-size: 0.76rem; }
 }
+
+.spoken-practice { margin: 1rem 0; }
+.spoken-practice summary { cursor: pointer; font-weight: 650; }
+.spoken-practice[open] summary { margin-bottom: .65rem; }
+.spoken-practice audio { max-width: 100%; }

@@ -35,7 +35,7 @@ export function header(): string {
     + (["practice", "roadmap", "notes"] as const).map((page) =>
       '<a href="#' + page + '" data-page="' + page + '">' + icon(navIcons[page]) + '<span>' + pageTitles[page] + '</span></a>',
     ).join("")
-    + '</nav><button class="button button-outline backup-button" type="button" id="open-backup">'
+    + '</nav><button class="mc-button button button-outline backup-button" type="button" id="open-backup">'
     + icon("archive") + '<span>資料備份</span></button></div>';
 }
 
@@ -78,7 +78,7 @@ export function practiceFrame(filters: Filters, listOpen: boolean): string {
     + '<section class="topic-bar" aria-label="依主題篩選">' + topicButtons(filters.topic) + '</section>'
     + '<div class="practice-layout"><aside class="bank panel" aria-labelledby="bank-title">'
     + '<div class="bank-heading"><h2 id="bank-title">題目列表</h2><span class="count" id="bank-count"></span>'
-    + '<button type="button" class="mobile-bank-toggle button" id="toggle-bank" aria-label="切換題目列表" aria-controls="bank-content" aria-expanded="'
+    + '<button type="button" class="mc-button mobile-bank-toggle button" id="toggle-bank" aria-label="切換題目列表" aria-controls="bank-content" aria-expanded="'
     + listOpen + '"><span id="toggle-bank-label">' + (listOpen ? '收合' : '瀏覽題目') + '</span>' + icon("chevronDown") + '</button></div>'
     + '<div class="bank-content" id="bank-content" data-open="' + listOpen + '">'
     + '<div class="filters"><label class="search-field">' + icon("search")
@@ -116,7 +116,7 @@ function quiz(question: Question): string {
       + '"/><span class="option-letter" aria-hidden="true">' + String.fromCharCode(65 + index) + '</span>'
       + '<span class="option-text">' + escapeHtml(choice.text) + '</span><span class="option-result"></span></label>',
     ).join("")
-    + '</fieldset><div class="quiz-actions"><button type="submit" class="button button-primary" id="check-answer" disabled>檢查答案</button>'
+    + '</fieldset><div class="mc-toolbar quiz-actions"><button type="submit" class="mc-button button button-primary mc-focus mc-press" id="check-answer" disabled>檢查答案</button>'
     + '<span id="quiz-feedback" role="status"></span></div></form>';
 }
 
@@ -126,14 +126,14 @@ export function writing(entry: StudyEntry, field: DraftField): string {
   return '<div class="writing-tabs"><div class="draft-tabs" aria-label="作答與筆記" role="group">'
     + '<button type="button" data-draft-tab="answer" aria-pressed="' + (field === "answer") + '">' + icon("pencil") + '我的回答</button>'
     + '<button type="button" data-draft-tab="note" aria-pressed="' + (field === "note") + '">' + icon("notebook") + '我的筆記</button>'
-    + '</div><span class="save-hint" id="save-hint">' + icon("lock") + '<span>自動儲存在此瀏覽器</span></span></div>'
+    + '</div><span class="mc-status save-hint" id="save-hint">' + icon("lock") + '<span>自動儲存在此瀏覽器</span></span></div>'
     + '<textarea id="draft-text" autocomplete="off" data-draft-field="' + field + '" aria-label="' + title
     + '" maxlength="' + maxDraftLength + '" placeholder="' + placeholder + '">\n' + escapeHtml(entry[field]) + '</textarea>';
 }
 
 export function questionNeighbors(previous: Question | undefined, next: Question | undefined): string {
   const link = (question: Question, label: string, direction: "next" | "previous") =>
-    '<a class="button button-outline neighbor" href="#q/' + question.id
+    '<a class="mc-button button button-outline neighbor" href="#q/' + question.id
     + '" data-question-link aria-label="' + label + '，' + escapeHtml(question.title) + '">'
     + (direction === "previous" ? icon("chevronLeft") : '') + label + (direction === "next" ? icon("chevronRight") : '') + '</a>';
   return (previous ? link(previous, "上一題", "previous") : '') + (next ? link(next, "下一題", "next") : '');
@@ -160,6 +160,10 @@ export function questionPanel(question: Question, data: StudyData, field: DraftF
     + '<h2 class="question-title" id="question-title" tabindex="-1">' + escapeHtml(question.title) + '</h2>'
     + '<p class="question-prompt">' + escapeHtml(question.prompt) + '</p>'
     + (question.code ? '<pre class="code-block"><code>' + escapeHtml(question.code) + '</code></pre>' : '')
+    + '<details class="spoken-practice" id="spoken-practice"><summary class="mc-focus">60 秒口說練習</summary>'
+    + '<button class="mc-button button button-outline mc-focus mc-press" type="button" id="read-prompt">朗讀題目</button>'
+    + '<span role="status" id="speech-feedback"></span><p>錄音只暫存在這一題，最多 60 秒。</p>'
+    + '<div id="spoken-recorder"></div></details>'
     + quiz(question)
     + '<div class="writing-area" id="writing-area">' + writing(entry, field) + '</div>'
     + answer(question, data.openAnswers)
@@ -171,16 +175,16 @@ export function questionPanel(question: Question, data: StudyData, field: DraftF
 }
 
 export function emptyQuestion(): string {
-  return '<div class="empty-panel">' + icon("search")
+  return '<div class="mc-panel empty-panel">' + icon("search")
     + '<h2>目前沒有符合條件的題目</h2><p>調整主題、題型或搜尋字串，繼續練習。</p>'
-    + '<button type="button" class="button button-primary" id="reset-filters">清除篩選</button></div>';
+    + '<button type="button" class="mc-button button button-primary mc-focus mc-press" id="reset-filters">清除篩選</button></div>';
 }
 
 export function roadmap(data: StudyData): string {
   const next = questions.find((question) => data.entries[question.id]?.status !== "mastered");
   return '<section class="page-heading"><div><h1>練習路線</h1>'
     + '<p>依主題練習。答得順了就標記已練熟，需要再練的先留在待複習。</p></div>'
-    + (next ? '<a class="button button-primary" href="#q/' + next.id + '" data-question-link>練習下一個未練熟的題目</a>' : '')
+    + (next ? '<a class="mc-button button button-primary mc-focus mc-press" href="#q/' + next.id + '" data-question-link>練習下一個未練熟的題目</a>' : '')
     + '</section><div class="roadmap-overview">' + overview(data) + '</div>'
     + '<ol class="roadmap-list">' + topics.map((topic, index) => {
       const scoped = questions.filter((question) => question.topicId === topic.id);
@@ -194,7 +198,7 @@ export function roadmap(data: StudyData): string {
         + '<div class="roadmap-status"><span>' + counts.mastered + ' / ' + scoped.length + ' 題已練熟</span>'
         + '<progress aria-label="' + escapeHtml(topic.title) + ' 練熟進度" value="' + counts.mastered + '" max="' + scoped.length + '"></progress>'
         + '<span class="roadmap-status-detail">' + counts.new + ' 未開始 · ' + counts.review + ' 待複習</span></div>'
-        + '<a class="button button-outline" href="#q/' + nextQuestion.id + '" data-question-link data-start-topic="' + topic.id + '">'
+        + '<a class="mc-button button button-outline" href="#q/' + nextQuestion.id + '" data-question-link data-start-topic="' + topic.id + '">'
         + label + '</a></article></li>';
     }).join("") + '</ol>';
 }
@@ -214,9 +218,9 @@ export function notes(data: StudyData): string {
         + (entry.answer.trim() ? '<div><h3>我的回答</h3><p>' + escapeHtml(excerpt(entry.answer)) + '</p></div>' : '')
         + (entry.note.trim() ? '<div><h3>我的筆記</h3><p>' + escapeHtml(excerpt(entry.note)) + '</p></div>' : '')
         + '</article>';
-    }).join("") + '</div>' : '<section class="panel empty-panel">' + icon("notebook")
+    }).join("") + '</div>' : '<section class="mc-panel panel empty-panel">' + icon("notebook")
       + '<h2>還沒有寫過的回答或筆記</h2><p>在題目下寫一段回答或筆記，就會出現在這裡。</p>'
-      + '<a class="button button-primary" href="#practice">回到題庫練習</a></section>');
+      + '<a class="mc-button button button-primary mc-focus mc-press" href="#practice">回到題庫練習</a></section>');
 }
 
 export function backupDialog(): string {
@@ -224,15 +228,15 @@ export function backupDialog(): string {
     + '<p>把自己的回答、筆記、選項、進度和解答顯示設定帶到另一個瀏覽器。</p></div>'
     + '<button type="button" class="icon-button" id="close-backup" aria-label="關閉資料備份" autofocus>'
     + icon("close") + '</button></div>'
-    + '<div class="backup-actions"><button type="button" class="button button-primary" id="export-backup">'
-    + icon("download") + '匯出 JSON</button><button type="button" class="button button-outline" id="select-backup">'
+    + '<div class="backup-actions"><button type="button" class="mc-button button button-primary mc-focus mc-press" id="export-backup">'
+    + icon("download") + '匯出 JSON</button><button type="button" class="mc-button button button-outline" id="select-backup">'
     + icon("upload") + '選擇備份檔</button><input hidden type="file" accept=".json,application/json" id="backup-file" /></div>'
     + '<p class="backup-feedback" id="backup-feedback" role="status"></p>'
     + '<form id="import-confirmation" class="import-confirmation" hidden>'
     + '<p id="import-summary"></p><fieldset id="import-conflicts" hidden><legend>同一欄位有不同內容時</legend>'
     + '<label><input type="radio" name="conflict" value="local" checked /> 保留目前的內容</label>'
     + '<label><input type="radio" name="conflict" value="backup" /> 使用備份的內容</label></fieldset>'
-    + '<button class="button button-primary" type="submit">確認匯入</button></form>';
+    + '<button class="mc-button button button-primary mc-focus mc-press" type="submit">確認匯入</button></form>';
 }
 
 export function footer(): string {

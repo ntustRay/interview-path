@@ -1,3 +1,4 @@
+import { setupSpeaking } from "./speaking.ts";
 import { questionById, questions, topicById, type Question } from "./questions.ts";
 import {
   countConflicts, emptyEntry, isCorrect, isStudyStatus, maxBackupBytes, mergeBackup, parseBackup,
@@ -119,15 +120,21 @@ function renderQuizFeedback(): void {
   feedback.textContent = checked ? (passed ? "答對了" : "答案有誤，可以看看標示的正確選項。") : "";
 }
 
+let closeSpeaking: (() => void) | undefined;
+
 function refreshQuestion(queue: readonly Question[]): void {
+  closeSpeaking?.();
   required("#active-question", main).innerHTML = queue.length
     ? questionPanel(currentQuestion, store.data, draftField) : emptyQuestion();
+  closeSpeaking = queue.length ? setupSpeaking(main, currentQuestion) : undefined;
   refreshNeighbors(queue);
   renderQuizFeedback();
   showStorageStatus();
 }
 
 function renderPage(): void {
+  closeSpeaking?.();
+  closeSpeaking = undefined;
   for (const link of siteHeader.querySelectorAll<HTMLElement>("[data-page]")) {
     if (link.dataset.page === page) link.setAttribute("aria-current", "page");
     else link.removeAttribute("aria-current");
