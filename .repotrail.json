@@ -1,0 +1,15 @@
+{
+  "publishWorkflow": true,
+  "annotations": [
+    {
+      "from": "scripts",
+      "to": "src",
+      "kind": "build",
+      "label": "Bun 建置以練習頁控制器為瀏覽器入口",
+      "evidence": {
+        "path": "scripts/build.ts",
+        "fragment": "entrypoints: [\"src/main.ts\"]"
+      }
+    }
+  ]
+}
