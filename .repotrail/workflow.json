@@ -1,0 +1,64 @@
+{
+  "schema": "repotrail/workflow-v1",
+  "snapshotId": "5bfa0803e2dd30ccedd956a1d9d86076c57733e226de6f46a79c80f88dffe8f1",
+  "partial": false,
+  "totals": {
+    "modules": 4,
+    "connections": 2,
+    "annotations": 1
+  },
+  "modules": [
+    {
+      "id": ".github",
+      "label": ".github"
+    },
+    {
+      "id": "scripts",
+      "label": "scripts"
+    },
+    {
+      "id": "src",
+      "label": "src"
+    },
+    {
+      "id": "tests",
+      "label": "tests"
+    }
+  ],
+  "connections": [
+    {
+      "from": "tests",
+      "to": "src",
+      "kind": "calls",
+      "count": 34,
+      "evidence": {
+        "path": "tests/study.test.ts",
+        "line": 13
+      }
+    },
+    {
+      "from": "tests",
+      "to": "src",
+      "kind": "imports",
+      "count": 13,
+      "evidence": {
+        "path": "tests/study.test.ts",
+        "line": 2
+      }
+    }
+  ],
+  "annotations": [
+    {
+      "from": "scripts",
+      "to": "src",
+      "label": "Bun 建置以練習頁控制器為瀏覽器入口",
+      "kind": "build",
+      "state": "current",
+      "reason": "verified",
+      "evidence": {
+        "path": "scripts/build.ts",
+        "line": 5
+      }
+    }
+  ]
+}

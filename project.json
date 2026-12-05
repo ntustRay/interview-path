@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "kind": "web-app",
+  "entrypoints": [
+    {
+      "path": "src/main.ts",
+      "purpose": "接題庫篩選、作答和備份操作"
+    },
+    {
+      "path": "src/study.ts",
+      "purpose": "管理學習狀態、衝突合併與 localStorage"
+    },
+    {
+      "path": "src/questions.ts",
+      "purpose": "維護題目與選項 ID"
+    },
+    {
+      "path": "scripts/build.ts",
+      "purpose": "將瀏覽器入口與靜態資產組成 dist"
+    },
+    {
+      "path": "agents/architecture/README.md",
+      "purpose": "專案架構、主要流程與修改入口"
+    }
+  ],
+  "commands": {
+    "test": "bun test",
+    "build": "bun run build"
+  }
+}
